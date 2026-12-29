@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ru.oneme.mirror'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'ru.oneme.mirror'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // QR generation only; scanning is done by an external scanner app or manual code entry.
+    implementation 'com.google.zxing:core:3.5.3'
+}
