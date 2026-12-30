@@ -94,6 +94,26 @@ public final class Store extends SQLiteOpenHelper {
         return new ArrayList<>(byChat.values());
     }
 
+    /** All messages across chats, newest first, capped for the history tab. */
+    public List<Msg> allMessages(int limit) {
+        List<Msg> out = new ArrayList<>();
+        Cursor c = getReadableDatabase().query("messages",
+                new String[]{"server_id", "chat", "author", "text", "ts"},
+                null, null, null, null, "ts DESC, server_id DESC",
+                String.valueOf(Math.max(1, limit)));
+        while (c.moveToNext()) {
+            Msg m = new Msg();
+            m.serverId = c.getLong(0);
+            m.chat = c.getString(1);
+            m.author = c.getString(2);
+            m.text = c.getString(3);
+            m.ts = c.getLong(4);
+            out.add(m);
+        }
+        c.close();
+        return out;
+    }
+
     public List<Msg> messagesFor(String chat) {
         List<Msg> out = new ArrayList<>();
         Cursor c = getReadableDatabase().query("messages",

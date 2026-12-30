@@ -50,6 +50,8 @@ public final class Ui {
     public static GradientDrawable glassCard(Context c) { return rounded(c, 0x4DFFFFFF, 20); }
     public static GradientDrawable glassField(Context c) { return rounded(c, 0x4DFFFFFF, 14); }
     public static GradientDrawable glassButton(Context c) { return rounded(c, 0xB3FFFFFF, 16); }
+    public static GradientDrawable tabSelected(Context c) { return rounded(c, 0xFFFFFFFF, 16); }
+    public static GradientDrawable tabUnselected(Context c) { return rounded(c, 0x33FFFFFF, 16); }
     public static GradientDrawable darkGlass(Context c) { return rounded(c, 0x99000000, 14); }
 
     /** Recursively restyles framework widgets inside a just-built tree. */
